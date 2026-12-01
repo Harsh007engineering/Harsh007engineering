@@ -1,23 +1,18 @@
 <div align="center">
 
-<!-- HEADER WAVE -->
 <a href="https://github.com/Harsh007engineering">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=180&section=header&text=Harsh%20Rathore&fontSize=50&fontColor=ffffff&fontAlignY=36&desc=Full-Stack%20Developer%20%E2%80%A2%20CSE%20%40%20VIT-AP%20%E2%80%A2%20MongoDB%20%E2%80%A2%20Express.js%20%E2%80%A2%20React.js%20%E2%80%A2%20Node.js&descAlignY=58&descSize=13&descColor=38bdf8" width="100%" alt="Harsh Rathore Banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=155&section=header&text=Harsh%20Rathore&fontSize=44&fontColor=ffffff&fontAlignY=31&desc=Full-Stack%20Developer%20%E2%80%A2%20CSE%20%40%20VIT-AP%20%E2%80%A2%20MongoDB%20%E2%80%A2%20Express.js%20%E2%80%A2%20React.js%20%E2%80%A2%20Node.js&descAlignY=51&descSize=13&descColor=38bdf8" width="100%" alt="Harsh Rathore Banner" />
 </a>
 
-<!-- TYPING SVG -->
-<p align="center">
-  <a href="https://git.io/typing-svg">
-    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=false&width=720&lines=Full-Stack+Engineer+%26+SDE+Intern+%40+Tata+Steel+%E2%9A%A1;MongoDB+%E2%80%A2+Express.js+%E2%80%A2+React.js+%E2%80%A2+Node.js+%F0%9F%9A%80;CloudVault+%E2%80%A2+Campus+Travel+Buddy+%E2%80%A2+LinuxLearn+%F0%9F%92%BB;Top+15%2C000+Globally+in+Google+Big+Code+%F0%9F%8F%86;Winner+of+MindMaze+Coding+Quiz+%40+Vitaura+%E2%9C%A8;CS+Undergrad+%40+VIT-AP+University+%F0%9F%8E%93" alt="Typing SVG" />
-  </a>
-</p>
+<a href="https://git.io/typing-svg">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=3000&pause=1000&color=38BDF8&center=true&vCenter=true&multiline=false&width=680&height=30&lines=Full-Stack+Engineer+%26+SDE+Intern+%40+Tata+Steel+%E2%9A%A1;MongoDB+%E2%80%A2+Express.js+%E2%80%A2+React.js+%E2%80%A2+Node.js+%F0%9F%9A%80;CloudVault+%E2%80%A2+Campus+Travel+Buddy+%E2%80%A2+LinuxLearn+%F0%9F%92%BB;Top+15%2C000+Globally+in+Google+Big+Code+%F0%9F%8F%86;Winner+of+MindMaze+Coding+Quiz+%40+Vitaura+%E2%9C%A8;CS+Undergrad+%40+VIT-AP+University+%F0%9F%8E%93" alt="Typing SVG" />
+</a>
 
-<!-- SOCIAL BADGES -->
-<p align="center">
-  <a href="https://www.linkedin.com/in/harsh-rathore-811630306/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:harsh.24bce7212@vitapstudent.ac.in"><img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" /></a>
-  <a href="https://github.com/Harsh007engineering"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-  <a href="https://drive.google.com/file/d/1gOBghfA5cpOCq1by6xWw_cixVDtOE_xB/view?usp=sharing"><img src="https://img.shields.io/badge/Resume-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="Resume" /></a>
+<p>
+  <a href="https://www.linkedin.com/in/harsh-rathore-811630306/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" height="26" alt="LinkedIn" /></a>
+  <a href="mailto:harsh.24bce7212@vitapstudent.ac.in"><img src="https://img.shields.io/badge/Gmail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" height="26" alt="Gmail" /></a>
+  <a href="https://github.com/Harsh007engineering"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" height="26" alt="GitHub" /></a>
+  <a href="https://drive.google.com/file/d/1gOBghfA5cpOCq1by6xWw_cixVDtOE_xB/view?usp=sharing"><img src="https://img.shields.io/badge/Resume-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" height="26" alt="Resume" /></a>
 </p>
 
 </div>
@@ -26,99 +21,47 @@
 
 ### 👨‍💻 About Me
 
-I'm a **Computer Science Engineering undergrad at VIT-AP (CGPA: 8.35/10)** passionate about building resilient full-stack applications, secure cloud storage architectures, real-time data pipelines, and solving complex algorithmic challenges.
+**Computer Science Engineering undergrad at VIT-AP (CGPA: 8.35/10)** building resilient full-stack systems, cloud storage architectures, and real-time data pipelines.
 
-- 💼 **Industry Experience:** SDE Intern at **Tata Steel**, where I engineered a real-time manufacturing tracking system using **FastAPI & JavaScript**, reducing dashboard telemetry latency by **~35%** across 8 production zones with persistent SQLite state synchronization.
-- 🚀 **Full-Stack Craft:** Specialized in **MongoDB, Express.js, React.js, Node.js (MERN)**, **FastAPI**, **Cloudflare R2 / AWS S3** object storage, serverless cloud architectures, and responsive interfaces with **Tailwind CSS v4** and **Framer Motion**.
-- 💡 **Technical Competitions:** Cleared **Google Big Code qualifier round** and selected among **top 15,000 candidates globally**; Winner of the **MindMaze Technical Coding Quiz (Vitaura 2025)**, the annual technical fest of VIT-AP.
-- 💬 **Ask me about:** React, Node.js, Express, FastAPI, MongoDB, Cloud Storage, Linux Internals & Data Structures.
+- 💼 **Experience:** SDE Intern @ **Tata Steel** — engineered a real-time manufacturing tracking system (**FastAPI, JavaScript, SQLite**), reducing telemetry latency by **~35%** across 8 production zones.
+- 🚀 **Core Stack:** **MERN** (MongoDB, Express.js, React.js, Node.js), **FastAPI**, **Cloudflare R2 / AWS S3**, **Tailwind CSS v4**, **Framer Motion**, **Linux Internals & DSA**.
+- 🏆 **Achievements:** **Top 15,000 globally** in **Google Big Code** (qualified) • **Winner**, **MindMaze Technical Coding Quiz** (Vitaura 2025, VIT-AP).
 
 ---
 
 ### 🚀 Featured Projects
 
 <table>
-  <!-- ROW 1 -->
   <tr>
-    <!-- PROJECT 1: CLOUDVAULT -->
     <td width="50%" valign="top">
-      <h3>🔒 CloudVault</h3>
-      <p><strong>Secure Shared Lab Cloud Storage & File Management Platform</strong></p>
-      <p>Zero-email cloud storage platform engineered for public university labs. Features pure username-password auth, cryptographic single-use recovery codes, public PC cache-control hardening (no-store), pluggable Cloudflare R2 / S3 object storage with 0-egress fees, 500 MiB logical quotas, and admin recovery tools.</p>
-      <p>
-        <img src="https://img.shields.io/badge/React_18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
-        <img src="https://img.shields.io/badge/Vite_6-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-        <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node" />
-        <img src="https://img.shields.io/badge/Cloudflare_R2-F38020?style=flat-square&logo=cloudflare&logoColor=white" alt="R2" />
-        <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB" />
-      </p>
-      <a href="https://github.com/Harsh007engineering/CloudVault">
-        <img src="https://img.shields.io/badge/📁%20View%20Repo-1e293b?style=for-the-badge" alt="View Repo" />
-      </a>
-      &nbsp;
-      <a href="https://cloud-vault-file-storage.vercel.app/">
-        <img src="https://img.shields.io/badge/🌐%20Live%20Demo-0EA5E9?style=for-the-badge" alt="Live Demo" />
-      </a>
+      <strong>🔒 CloudVault</strong> — <em>Shared Lab Cloud Storage</em><br>
+      Zero-email university lab storage with username-password auth, single-use cryptographic recovery codes, <code>no-store</code> cache hardening, 500 MiB quotas, and pluggable Cloudflare R2 / S3 (0-egress).<br>
+      <sub><code>React 18</code> · <code>Vite 6</code> · <code>Node.js</code> · <code>Cloudflare R2</code> · <code>MongoDB</code></sub><br><br>
+      <a href="https://github.com/Harsh007engineering/CloudVault"><img src="https://img.shields.io/badge/Repo-1e293b?style=flat-square&logo=github&logoColor=white" height="22" alt="Repo" /></a>
+      <a href="https://cloud-vault-file-storage.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-0EA5E9?style=flat-square&logo=vercel&logoColor=white" height="22" alt="Live Demo" /></a>
     </td>
-    <!-- PROJECT 2: NEURO-FUZZY SCREENING -->
     <td width="50%" valign="top">
-      <h3>🧠 Neuro-Fuzzy Clinical Diagnostic Engine</h3>
-      <p><strong>Hybrid ANN + Fuzzy Logic DASS-21 Mental Health Screening</strong></p>
-      <p>Soft-computing diagnostic platform combining a Multi-Layer Perceptron (ANN) with a Mamdani Fuzzy Inference System (30 clinical rules) and Centroid Defuzzification for Explainable AI (XAI). Achieves 99.11% depression and 98.89% anxiety accuracy with 1.19ms inference latency.</p>
-      <p>
-        <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-        <img src="https://img.shields.io/badge/Python_3.10-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-        <img src="https://img.shields.io/badge/Neural_Networks-FF6F00?style=flat-square" alt="ANN" />
-        <img src="https://img.shields.io/badge/Fuzzy_Logic-4CAF50?style=flat-square" alt="Fuzzy" />
-      </p>
-      <a href="https://github.com/Harsh007engineering/Depression-Anxiety-Screening-using-ANN-Fuzzy-Logic">
-        <img src="https://img.shields.io/badge/📁%20View%20Repo-1e293b?style=for-the-badge" alt="View Repo" />
-      </a>
-      &nbsp;
-      <a href="https://neurofuzzy-screening.vercel.app/">
-        <img src="https://img.shields.io/badge/🌐%20Live%20Demo-0EA5E9?style=for-the-badge" alt="Live Demo" />
-      </a>
+      <strong>🧠 Neuro-Fuzzy Diagnostic Engine</strong> — <em>DASS-21 XAI Screening</em><br>
+      Hybrid MLP (ANN) + Mamdani Fuzzy Inference System (30 clinical rules) with Centroid Defuzzification. Achieves <strong>99.11%</strong> depression &amp; <strong>98.89%</strong> anxiety accuracy at <strong>1.19ms</strong> latency.<br>
+      <sub><code>FastAPI</code> · <code>Python 3.10</code> · <code>ANN</code> · <code>Fuzzy Logic</code></sub><br><br>
+      <a href="https://github.com/Harsh007engineering/Depression-Anxiety-Screening-using-ANN-Fuzzy-Logic"><img src="https://img.shields.io/badge/Repo-1e293b?style=flat-square&logo=github&logoColor=white" height="22" alt="Repo" /></a>
+      <a href="https://neurofuzzy-screening.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-0EA5E9?style=flat-square&logo=vercel&logoColor=white" height="22" alt="Live Demo" /></a>
     </td>
   </tr>
-  <!-- ROW 2 -->
   <tr>
-    <!-- PROJECT 3: CAMPUS TRAVEL BUDDY -->
     <td width="50%" valign="top">
-      <h3>🚗 Campus Travel Buddy</h3>
-      <p><strong>Full-Stack University Mobility & Carpooling Platform</strong></p>
-      <p>MERN-stack carpooling platform deployed with serverless Express 5 APIs on Vercel. Features domain-restricted JWT authentication (@vitapstudent.ac.in), guest sandbox, fare split calculator, 24/7 SOS check-ins, and peer-to-peer UPI deep-links.</p>
-      <p>
-        <img src="https://img.shields.io/badge/React.js-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
-        <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node" />
-        <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB" />
-        <img src="https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind" />
-      </p>
-      <a href="https://github.com/Harsh007engineering/Campus-Travel-Buddy">
-        <img src="https://img.shields.io/badge/📁%20View%20Repo-1e293b?style=for-the-badge" alt="View Repo" />
-      </a>
-      &nbsp;
-      <a href="https://campus-travel-buddy-ui.vercel.app">
-        <img src="https://img.shields.io/badge/🌐%20Live%20Demo-0EA5E9?style=for-the-badge" alt="Live Demo" />
-      </a>
+      <strong>🚗 Campus Travel Buddy</strong> — <em>University Carpooling Platform</em><br>
+      MERN mobility platform on serverless Express 5 APIs (Vercel) with <code>@vitapstudent.ac.in</code> JWT auth, guest sandbox, fare split calculator, 24/7 SOS check-ins, and UPI deep-links.<br>
+      <sub><code>React.js</code> · <code>Node.js</code> · <code>MongoDB</code> · <code>Tailwind CSS v4</code></sub><br><br>
+      <a href="https://github.com/Harsh007engineering/Campus-Travel-Buddy"><img src="https://img.shields.io/badge/Repo-1e293b?style=flat-square&logo=github&logoColor=white" height="22" alt="Repo" /></a>
+      <a href="https://campus-travel-buddy-ui.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-0EA5E9?style=flat-square&logo=vercel&logoColor=white" height="22" alt="Live Demo" /></a>
     </td>
-    <!-- PROJECT 4: LINUXLEARN -->
     <td width="50%" valign="top">
-      <h3>🐧 LinuxLearn</h3>
-      <p><strong>Interactive Linux Command Learning Platform</strong></p>
-      <p>Full-stack terminal simulator with a per-user virtual filesystem in MongoDB supporting 20+ commands (grep, find, cp, mv). Features a 19-lesson structured curriculum across 4 modules, server-side challenge engine, XP/streak ranking, and achievements.</p>
-      <p>
-        <img src="https://img.shields.io/badge/React.js-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
-        <img src="https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white" alt="Express" />
-        <img src="https://img.shields.io/badge/MongoDB_Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB" />
-        <img src="https://img.shields.io/badge/JWT-000000?style=flat-square&logo=jsonwebtokens&logoColor=white" alt="JWT" />
-      </p>
-      <a href="https://github.com/Harsh007engineering/LinuxLearn">
-        <img src="https://img.shields.io/badge/📁%20View%20Repo-1e293b?style=for-the-badge" alt="View Repo" />
-      </a>
-      &nbsp;
-      <a href="https://linux-learn-xi.vercel.app/">
-        <img src="https://img.shields.io/badge/🌐%20Live%20Demo-0EA5E9?style=for-the-badge" alt="Live Demo" />
-      </a>
+      <strong>🐧 LinuxLearn</strong> — <em>Interactive Terminal Platform</em><br>
+      Full-stack Linux simulator with a per-user MongoDB virtual filesystem supporting 20+ commands (<code>grep</code>, <code>find</code>, <code>cp</code>, <code>mv</code>), 19-lesson curriculum, challenge engine &amp; XP ranking.<br>
+      <sub><code>React.js</code> · <code>Express.js</code> · <code>MongoDB Atlas</code> · <code>JWT</code></sub><br><br>
+      <a href="https://github.com/Harsh007engineering/LinuxLearn"><img src="https://img.shields.io/badge/Repo-1e293b?style=flat-square&logo=github&logoColor=white" height="22" alt="Repo" /></a>
+      <a href="https://linux-learn-xi.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-0EA5E9?style=flat-square&logo=vercel&logoColor=white" height="22" alt="Live Demo" /></a>
     </td>
   </tr>
 </table>
@@ -127,42 +70,32 @@ I'm a **Computer Science Engineering undergrad at VIT-AP (CGPA: 8.35/10)** passi
 
 ### 🛠️ Tech Stack
 
-#### 💻 Programming Languages
-<p>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=java,js,python,cpp,c,bash" alt="Languages" height="48" />
-  </a>
-</p>
-
-#### 🌐 Frontend & Styling
-<p>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=react,html,css,tailwind,redux" alt="Frontend" height="48" />
-  </a>
-</p>
-
-#### ⚙️ Backend & APIs
-<p>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=nodejs,express,fastapi" alt="Backend" height="48" />
-  </a>
-  &nbsp;
-  <img src="https://img.shields.io/badge/REST_APIs-0EA5E9?style=for-the-badge&logoColor=white" height="48" alt="REST APIs" />
-</p>
-
-#### 🗄️ Databases & Cloud
-<p>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=mongodb,postgres,sqlite,vercel,cloudflare,aws" alt="Databases and Cloud" height="48" />
-  </a>
-</p>
-
-#### 🔧 Developer Tools
-<p>
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=git,github,postman,vscode" alt="Tools" height="48" />
-  </a>
-</p>
+<table>
+  <tr>
+    <td><strong>Languages</strong></td>
+    <td><a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=java,js,python,cpp,c,bash" height="34" alt="Languages" /></a></td>
+  </tr>
+  <tr>
+    <td><strong>Frontend</strong></td>
+    <td><a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=react,html,css,tailwind,redux" height="34" alt="Frontend" /></a></td>
+  </tr>
+  <tr>
+    <td><strong>Backend &amp; APIs</strong></td>
+    <td>
+      <a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=nodejs,express,fastapi" height="34" alt="Backend" /></a>
+      &nbsp;
+      <img src="https://img.shields.io/badge/REST_APIs-0EA5E9?style=for-the-badge&logoColor=white" height="34" alt="REST APIs" />
+    </td>
+  </tr>
+  <tr>
+    <td><strong>Databases &amp; Cloud</strong></td>
+    <td><a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=mongodb,postgres,sqlite,vercel,cloudflare,aws" height="34" alt="Databases and Cloud" /></a></td>
+  </tr>
+  <tr>
+    <td><strong>Tools</strong></td>
+    <td><a href="https://skillicons.dev"><img src="https://skillicons.dev/icons?i=git,github,postman,vscode" height="34" alt="Tools" /></a></td>
+  </tr>
+</table>
 
 ---
 
@@ -176,10 +109,8 @@ I'm a **Computer Science Engineering undergrad at VIT-AP (CGPA: 8.35/10)** passi
   <img alt="github-snake" src="https://raw.githubusercontent.com/Harsh007engineering/Harsh007engineering/output/github-snake-dark.svg?v=20260919">
 </picture>
 
-<br><br>
 <p><em>"Building scalable systems with clean architecture, high performance, and intentional design."</em></p>
 
-<!-- FOOTER WAVE -->
 <a href="https://github.com/Harsh007engineering">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f0c29,50:302b63,100:24243e&height=80&section=footer" width="100%" alt="Footer" />
 </a>
