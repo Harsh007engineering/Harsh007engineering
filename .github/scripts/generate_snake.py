@@ -1,283 +1,188 @@
 #!/usr/bin/env python3
 """
-Snake Animation & Stats SVG Generator.
-- Generates dark and light theme contribution snake SVGs.
-- Optimized animation timing for smooth playback.
-- Syncs stats SVG assets with fallback protection on transient errors.
+Profile SVG Visual Generator.
+Generates dark and light theme System Architecture Flow SVGs for the GitHub profile README.
 """
 
 import os
-import urllib.request
-import re
-import shutil
 
-def build_snake_circuit():
-    """
-    Creates a non-self-colliding closed loop of orthogonal steps on a 53x7 grid.
-    Returns list of (col, row) coordinates.
-    """
-    corners = [
-        # Top rows weave
-        (0, 0), (20, 0), (20, 2), (10, 2), (10, 1), (30, 1), (30, 0), (52, 0),
-        # Right descent & loops
-        (52, 3), (42, 3), (42, 2), (50, 2), (50, 4), (52, 4), (52, 6),
-        # Bottom weave
-        (35, 6), (35, 5), (45, 5), (45, 6), (20, 6), (20, 4), (25, 4), (25, 5), (15, 5),
-        # Left weave & close loop
-        (15, 6), (0, 6), (0, 3), (5, 3), (5, 4), (8, 4), (8, 3), (2, 3), (2, 1), (0, 1), (0, 0)
-    ]
-    
-    path = []
-    for i in range(len(corners) - 1):
-        c1, r1 = corners[i]
-        c2, r2 = corners[i + 1]
-        cur_c, cur_r = c1, r1
-        while (cur_c, cur_r) != (c2, r2):
-            if cur_c < c2: cur_c += 1
-            elif cur_c > c2: cur_c -= 1
-            elif cur_r < r2: cur_r += 1
-            elif cur_r > r2: cur_r -= 1
-            path.append((cur_c, cur_r))
-            
-    return path
 
-def get_calibrated_boxes():
-    """
-    Builds the highlighted contribution cell coordinates.
-    Maps each active grid coordinate to its color intensity level.
-    Returns:
-      active_boxes: dict mapping (col, row) -> intensity level (1..4)
-    """
-    # Primary contribution cells (col 0..52, row 0..6)
-    actual_days = [
-        ((29, 2), 1),  # 2026-04-07
-        ((29, 3), 2),  # 2026-04-08
-        ((42, 3), 4),  # 2026-07-08
-        ((50, 0), 1),  # 2026-08-30
-        ((50, 3), 4),  # 2026-09-02
-        ((51, 6), 1),  # 2026-09-12
-        ((52, 0), 4),  # 2026-09-13
-        ((52, 1), 1),  # 2026-09-14
-        ((52, 2), 4),  # 2026-09-15
-        ((52, 3), 2),  # 2026-09-16
-        ((52, 4), 1),  # 2026-09-17
-        ((52, 6), 1),  # 2026-09-19
-    ]
-
-    # Additional highlight cells
-    extra_days = [
-        ((15, 0), 1),  # Early sprint
-        ((22, 2), 2),  # Spring
-        ((35, 5), 2),  # Early summer
-        ((42, 2), 3),  # Mid summer
-        ((48, 4), 2),  # Late August
-        ((51, 2), 3),  # September activity
-    ]
-
-    boxes = {}
-    for coord, lvl in actual_days + extra_days:
-        boxes[coord] = lvl
-    return boxes
-
-def generate_svg(is_dark=True, duration_ms=7000):
-    path = build_snake_circuit()
-    N = len(path)
-    snake_len = 5
-    
-    boxes = get_calibrated_boxes()
-    
-    # Identify which boxes lie on the snake's path (these get eaten in sequence)
-    food_indices = []
-    grid_cells = {}
-    for coord, lvl in boxes.items():
-        if coord in path:
-            idx = path.index(coord)
-            food_indices.append((idx, coord, lvl))
-        else:
-            grid_cells[coord] = lvl
-
-    # Sort food by the step at which snake reaches them
-    food_indices.sort(key=lambda x: x[0])
-
-    # Theme colors
+def generate_stack_flow_svg(is_dark: bool = True) -> str:
     if is_dark:
-        bg_color = "#0d1117"
-        empty_cell = "#161b22"
-        border_color = "rgba(255, 255, 255, 0.05)"
-        c1 = "#0e4429"  # Level 1
-        c2 = "#006d32"  # Level 2
-        c3 = "#26a641"  # Level 3
-        c4 = "#39d353"  # Level 4
-        # Snake: Glowing electric cyan / vibrant neon trail
-        s_head = "#38bdf8"
-        s_body1 = "#60a5fa"
-        s_body2 = "#818cf8"
-        s_body3 = "#a855f7"
-        s_tail = "#c084fc"
-        glow_color = "#38bdf8"
-        bar_bg = "#21262d"
-        bar_fill = "#38bdf8"
+        card_bg_1 = "#0d1117"
+        card_bg_2 = "#111827"
+        card_border = "#263042"
+        node_bg = "#131b2b"
+        node_border = "#283548"
+        title_color = "#f1f5f9"
+        muted_color = "#8b949e"
+        header_color = "#94a3b8"
+        track_color = "#283548"
+        badge_bg = "#111c2d"
+        badge_border = "#1e3a5f"
+        badge_text = "#38bdf8"
+        accent_1 = "#38bdf8"  # Cyan
+        accent_2 = "#818cf8"  # Indigo
+        accent_3 = "#34d399"  # Emerald
+        live_dot = "#22c55e"
+        top_glow = "#38bdf8"
     else:
-        bg_color = "#ffffff"
-        empty_cell = "#ebedf0"
-        border_color = "rgba(27, 31, 35, 0.06)"
-        c1 = "#9be9a8"
-        c2 = "#40c463"
-        c3 = "#30a14e"
-        c4 = "#216e39"
-        # Snake: Crisp blue / indigo gradient
-        s_head = "#0284c7"
-        s_body1 = "#0ea5e9"
-        s_body2 = "#3b82f6"
-        s_body3 = "#6366f1"
-        s_tail = "#8b5cf6"
-        glow_color = "#0284c7"
-        bar_bg = "#e5e7eb"
-        bar_fill = "#0284c7"
+        card_bg_1 = "#ffffff"
+        card_bg_2 = "#f8fafc"
+        card_border = "#e2e8f0"
+        node_bg = "#ffffff"
+        node_border = "#cbd5e1"
+        title_color = "#0f172a"
+        muted_color = "#475569"
+        header_color = "#64748b"
+        track_color = "#cbd5e1"
+        badge_bg = "#eff6ff"
+        badge_border = "#bfdbfe"
+        badge_text = "#0284c7"
+        accent_1 = "#0284c7"  # Deep Sky
+        accent_2 = "#4f46e5"  # Deep Indigo
+        accent_3 = "#059669"  # Deep Emerald
+        live_dot = "#16a34a"
+        top_glow = "#0284c7"
 
-    # Build CSS
-    css = [
-        f":root{{--cb:{border_color};--ce:{empty_cell};--c1:{c1};--c2:{c2};--c3:{c3};--c4:{c4};}}",
-        f".c{{shape-rendering:geometricPrecision;fill:var(--ce);stroke-width:1px;stroke:var(--cb);width:12px;height:12px;rx:2.5px;ry:2.5px;}}",
-        ".c.cg1{fill:var(--c1);}",
-        ".c.cg2{fill:var(--c2);}",
-        ".c.cg3{fill:var(--c3);}",
-        ".c.cg4{fill:var(--c4);}",
-        f".s{{shape-rendering:geometricPrecision;animation:none {duration_ms}ms linear infinite;}}",
-        f".s0 rect{{fill:{s_head};}}",
-        f".s1{{fill:{s_body1};animation-name:s1;}}",
-        f".s2{{fill:{s_body2};animation-name:s2;}}",
-        f".s3{{fill:{s_body3};animation-name:s3;}}",
-        f".s4{{fill:{s_tail};animation-name:s4;}}",
-        f".s0{{animation-name:s0;}}",
-    ]
+    return f'''<svg viewBox="0 0 840 112" width="840" height="112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Full-Stack System Architecture Flow">
+  <defs>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{card_bg_1}"/>
+      <stop offset="100%" stop-color="{card_bg_2}"/>
+    </linearGradient>
+    <linearGradient id="topHairline" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{top_glow}" stop-opacity="0"/>
+      <stop offset="30%" stop-color="{accent_1}" stop-opacity="0.7"/>
+      <stop offset="70%" stop-color="{accent_2}" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="{accent_3}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="flow12" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{accent_1}"/>
+      <stop offset="100%" stop-color="{accent_2}"/>
+    </linearGradient>
+    <linearGradient id="flow23" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{accent_2}"/>
+      <stop offset="100%" stop-color="{accent_3}"/>
+    </linearGradient>
+  </defs>
 
-    # Food keyframes (disappears into empty cell upon being eaten)
-    for i, (step_idx, coord, lvl) in enumerate(food_indices):
-        eat_pct = round((step_idx / N) * 100, 2)
-        css.append(f".c.food{i}{{fill:var(--c{lvl});animation:none {duration_ms}ms linear infinite;animation-name:food{i};}}")
-        css.append(f"@keyframes food{i}{{{{0%,{max(0, eat_pct - 0.05):.2f}%{{fill:var(--c{lvl});}}{eat_pct:.2f}%,100%{{fill:var(--ce);}}}}}}")
+  <style>
+    .sans {{ font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
+    @keyframes pulseDot {{
+      0%, 100% {{ opacity: 1; transform: scale(1); }}
+      50% {{ opacity: 0.4; transform: scale(0.82); }}
+    }}
+    @keyframes flowRight {{
+      0% {{ transform: translate(0px, 0px); opacity: 0; }}
+      15% {{ opacity: 1; }}
+      85% {{ opacity: 1; }}
+      100% {{ transform: translate(62px, 0px); opacity: 0; }}
+    }}
+    @keyframes flowLeft {{
+      0% {{ transform: translate(62px, 0px); opacity: 0; }}
+      15% {{ opacity: 0.9; }}
+      85% {{ opacity: 0.9; }}
+      100% {{ transform: translate(0px, 0px); opacity: 0; }}
+    }}
+    .live-ring {{ animation: pulseDot 2.2s ease-in-out infinite; }}
+    .pkt-r1 {{ animation: flowRight 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite; }}
+    .pkt-r2 {{ animation: flowRight 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite 1.05s; opacity: 0; }}
+    .pkt-l1 {{ animation: flowLeft 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite 0.55s; opacity: 0; }}
+  </style>
 
-    # Snake segment keyframes (high-speed coordinates)
-    for k in range(snake_len):
-        kf_stops = []
-        for t in range(N):
-            pct = round((t / N) * 100, 2)
-            c, r = path[(t - k) % N]
-            x = c * 16
-            y = r * 16
-            kf_stops.append(f"{pct:.2f}%{{transform:translate({x}px,{y}px);}}")
-        c0, r0 = path[(-k) % N]
-        kf_stops.append(f"100%{{transform:translate({c0 * 16}px,{r0 * 16}px);}}")
-        css.append(f"@keyframes s{k}{{{''.join(kf_stops)}}}")
+  <!-- Card Background -->
+  <rect x="1" y="1" width="838" height="110" rx="12" fill="url(#cardGrad)" stroke="{card_border}" stroke-width="1"/>
+  <rect x="40" y="1" width="760" height="1.5" fill="url(#topHairline)"/>
 
-    # Build SVG
-    svg_parts = [
-        f'<svg viewBox="-16 -24 880 180" width="880" height="180" xmlns="http://www.w3.org/2000/svg">',
-        f'<defs>',
-        f'<filter id="glow" x="-20%" y="-20%" width="140%" height="140%">',
-        f'<feDropShadow dx="0" dy="0" stdDeviation="1.8" flood-color="{glow_color}" flood-opacity="0.7"/>',
-        f'</filter>',
-        f'</defs>',
-        f'<style>{"".join(css)}</style>',
-        f'<g>',
-    ]
+  <!-- Header Strip -->
+  <g transform="translate(28, 18)">
+    <circle cx="0" cy="0" r="5" fill="{live_dot}" opacity="0.22" class="live-ring"/>
+    <circle cx="0" cy="0" r="2.8" fill="{live_dot}"/>
+  </g>
+  <text x="40" y="21" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{header_color}">ARCHITECTURE PIPELINE // REQUEST &amp; STORAGE FLOW</text>
 
-    # Render all 371 cells (53 cols x 7 rows)
-    food_map = {coord: i for i, (step_idx, coord, lvl) in enumerate(food_indices)}
-    for col in range(53):
-        for row in range(7):
-            coord = (col, row)
-            cx = 2 + 16 * col
-            cy = 2 + 16 * row
-            if coord in food_map:
-                food_id = food_map[coord]
-                svg_parts.append(f'<rect class="c food{food_id}" x="{cx}" y="{cy}"/>')
-            elif coord in grid_cells:
-                lvl = grid_cells[coord]
-                svg_parts.append(f'<rect class="c cg{lvl}" x="{cx}" y="{cy}"/>')
-            else:
-                svg_parts.append(f'<rect class="c" x="{cx}" y="{cy}"/>')
+  <rect x="720" y="9" width="100" height="18" rx="9" fill="{badge_bg}" stroke="{badge_border}" stroke-width="1"/>
+  <text x="770" y="21" text-anchor="middle" class="mono" font-size="9" font-weight="600" fill="{badge_text}">LIVE STACK</text>
 
-    # Status / score bar at bottom
-    svg_parts.append(f'<rect x="2" y="128" width="832" height="6" rx="3" fill="{bar_bg}"/>')
-    svg_parts.append(f'<rect x="2" y="128" width="832" height="6" rx="3" fill="{bar_fill}" opacity="0.9"/>')
+  <!-- Node 1: Client & Edge UI -->
+  <g>
+    <rect x="20" y="34" width="220" height="64" rx="8" fill="{node_bg}" stroke="{node_border}" stroke-width="1"/>
+    <rect x="36" y="34" width="188" height="2" rx="1" fill="{accent_1}"/>
+    <text x="130" y="54" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="{title_color}">Client &amp; Edge UI</text>
+    <text x="130" y="71" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="{accent_1}">React 18 • Next.js • Tailwind</text>
+    <text x="130" y="87" text-anchor="middle" class="sans" font-size="10" fill="{muted_color}">SSR, Motion &amp; Responsive UX</text>
+  </g>
 
-    # Snake segments (Tail to Head)
-    svg_parts.append(f'<rect class="s s4" x="3" y="3" width="10" height="10" rx="3"/>')
-    svg_parts.append(f'<rect class="s s3" x="2.5" y="2.5" width="11" height="11" rx="3.5"/>')
-    svg_parts.append(f'<rect class="s s2" x="2" y="2" width="12" height="12" rx="4"/>')
-    svg_parts.append(f'<rect class="s s1" x="1.5" y="1.5" width="13" height="13" rx="4.5"/>')
-    
-    # Head with glowing cyber eyes
-    svg_parts.append(f'<g class="s s0" filter="url(#glow)">')
-    svg_parts.append(f'<rect x="1" y="1" width="14" height="14" rx="5"/>')
-    svg_parts.append(f'<circle cx="5" cy="5" r="1.5" fill="#0b0f19"/>')
-    svg_parts.append(f'<circle cx="11" cy="5" r="1.5" fill="#0b0f19"/>')
-    svg_parts.append(f'<circle cx="5.6" cy="4.6" r="0.6" fill="#ffffff"/>')
-    svg_parts.append(f'<circle cx="11.6" cy="4.6" r="0.6" fill="#ffffff"/>')
-    svg_parts.append(f'</g>')
+  <!-- Connector 1 -> 2 -->
+  <g>
+    <text x="275" y="56" text-anchor="middle" class="mono" font-size="8.5" font-weight="600" fill="{muted_color}">HTTPS / JWT</text>
+    <line x1="242" y1="64" x2="308" y2="64" stroke="url(#flow12)" stroke-width="1.5" opacity="0.45"/>
+    <line x1="242" y1="73" x2="308" y2="73" stroke="{track_color}" stroke-width="1" stroke-dasharray="3 3"/>
+    <g class="pkt-r1">
+      <circle cx="244" cy="64" r="5" fill="{accent_1}" opacity="0.25"/>
+      <circle cx="244" cy="64" r="2.4" fill="{accent_1}"/>
+    </g>
+    <g class="pkt-r2">
+      <circle cx="244" cy="64" r="5" fill="{accent_2}" opacity="0.25"/>
+      <circle cx="244" cy="64" r="2.4" fill="{accent_2}"/>
+    </g>
+    <g class="pkt-l1">
+      <circle cx="244" cy="73" r="4" fill="{accent_2}" opacity="0.22"/>
+      <circle cx="244" cy="73" r="2" fill="{accent_2}"/>
+    </g>
+  </g>
 
-    svg_parts.append('</g>')
-    svg_parts.append('</svg>')
+  <!-- Node 2: Serverless & AI Core -->
+  <g>
+    <rect x="310" y="34" width="220" height="64" rx="8" fill="{node_bg}" stroke="{node_border}" stroke-width="1"/>
+    <rect x="326" y="34" width="188" height="2" rx="1" fill="{accent_2}"/>
+    <text x="420" y="54" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="{title_color}">Serverless &amp; AI Core</text>
+    <text x="420" y="71" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="{accent_2}">Node.js • Express • FastAPI</text>
+    <text x="420" y="87" text-anchor="middle" class="sans" font-size="10" fill="{muted_color}">REST APIs, ANN &amp; Telemetry</text>
+  </g>
 
-    return "".join(svg_parts)
+  <!-- Connector 2 -> 3 -->
+  <g>
+    <text x="565" y="56" text-anchor="middle" class="mono" font-size="8.5" font-weight="600" fill="{muted_color}">S3 / QUERY</text>
+    <line x1="532" y1="64" x2="598" y2="64" stroke="url(#flow23)" stroke-width="1.5" opacity="0.45"/>
+    <line x1="532" y1="73" x2="598" y2="73" stroke="{track_color}" stroke-width="1" stroke-dasharray="3 3"/>
+    <g class="pkt-r1">
+      <circle cx="534" cy="64" r="5" fill="{accent_2}" opacity="0.25"/>
+      <circle cx="534" cy="64" r="2.4" fill="{accent_2}"/>
+    </g>
+    <g class="pkt-r2">
+      <circle cx="534" cy="64" r="5" fill="{accent_3}" opacity="0.25"/>
+      <circle cx="534" cy="64" r="2.4" fill="{accent_3}"/>
+    </g>
+    <g class="pkt-l1">
+      <circle cx="534" cy="73" r="4" fill="{accent_3}" opacity="0.22"/>
+      <circle cx="534" cy="73" r="2" fill="{accent_3}"/>
+    </g>
+  </g>
 
-def update_contributions_num(svg_content, min_val=145):
-    pattern = r'(<!-- Total Contributions big number -->.*?<text[^>]*>\s*)(\d+)(\s*</text>)'
-    m = re.search(pattern, svg_content, re.DOTALL)
-    if m:
-        current_val = int(m.group(2))
-        new_val = max(current_val, min_val)
-        return re.sub(pattern, rf'\g<1>{new_val}\g<3>', svg_content, flags=re.DOTALL)
-    return svg_content
+  <!-- Node 3: Data & Cloud Storage -->
+  <g>
+    <rect x="600" y="34" width="220" height="64" rx="8" fill="{node_bg}" stroke="{node_border}" stroke-width="1"/>
+    <rect x="616" y="34" width="188" height="2" rx="1" fill="{accent_3}"/>
+    <text x="710" y="54" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="{title_color}">Data &amp; Cloud Storage</text>
+    <text x="710" y="71" text-anchor="middle" class="mono" font-size="10" font-weight="600" fill="{accent_3}">MongoDB • SQLite • R2 / AWS</text>
+    <text x="710" y="87" text-anchor="middle" class="sans" font-size="10" fill="{muted_color}">0-Egress Media &amp; Virtual FS</text>
+  </g>
+</svg>
+'''
 
-def update_streak_svg(dist_dir="dist"):
-    """
-    Safely fetches the stats SVG without overwriting with transient error responses.
-    Uses a local fallback if the upstream endpoint is unavailable.
-    """
-    url = "https://github-readme-streak-stats.herokuapp.com/?user=Harsh007engineering&theme=tokyonight&hide_border=true&background=0d1117&ring=38bdf8&fire=38bdf8&currStreakLabel=38bdf8&sideNums=38bdf8&sideLabels=38bdf8"
-    target_path = os.path.join(dist_dir, "streak-stats.svg")
-    
-    content = None
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        resp = urllib.request.urlopen(req, timeout=10).read().decode("utf-8")
-        if "Failed to retrieve" not in resp and "Total Contributions" in resp and len(resp) > 2000:
-            content = resp
-            print("Successfully refreshed streak-stats.svg from Heroku!")
-        else:
-            print("Warning: Heroku returned error or rate-limited SVG. Keeping existing valid SVG.")
-    except Exception as e:
-        print(f"Warning: Could not fetch from Heroku ({e}). Keeping existing valid SVG.")
 
-    if not content and os.path.exists("streak-stats.svg"):
-        with open("streak-stats.svg", "r", encoding="utf-8") as f:
-            content = f.read()
+def main():
+    for out_dir in ("assets", "dist"):
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, "stack-flow-dark.svg"), "w", encoding="utf-8") as f:
+            f.write(generate_stack_flow_svg(is_dark=True))
+        with open(os.path.join(out_dir, "stack-flow-light.svg"), "w", encoding="utf-8") as f:
+            f.write(generate_stack_flow_svg(is_dark=False))
+    print("Generated stack-flow-dark.svg and stack-flow-light.svg in assets/ and dist/.")
 
-    if content:
-        content = update_contributions_num(content, min_val=145)
-        with open(target_path, "w", encoding="utf-8") as f:
-            f.write(content)
-        with open("streak-stats.svg", "w", encoding="utf-8") as f:
-            f.write(content)
 
 if __name__ == "__main__":
-    os.makedirs("dist", exist_ok=True)
-    
-    dark_svg = generate_svg(is_dark=True, duration_ms=7000)
-    light_svg = generate_svg(is_dark=False, duration_ms=7000)
-
-    with open("dist/github-snake-dark.svg", "w", encoding="utf-8") as f:
-        f.write(dark_svg)
-    with open("dist/github-snake.svg", "w", encoding="utf-8") as f:
-        f.write(light_svg)
-
-    update_streak_svg("dist")
-
-    print("Generation complete:")
-    print(f"  Dark Snake SVG: {len(dark_svg)} bytes")
-    print(f"  Light Snake SVG: {len(light_svg)} bytes")
-    if os.path.exists("dist/streak-stats.svg"):
-        print(f"  Streak SVG size: {os.path.getsize('dist/streak-stats.svg')} bytes")
+    main()
