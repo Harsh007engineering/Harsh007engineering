@@ -20,12 +20,6 @@
   <a href="https://drive.google.com/file/d/1gOBghfA5cpOCq1by6xWw_cixVDtOE_xB/view?usp=sharing"><img src="https://img.shields.io/badge/Resume-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="Resume" /></a>
 </p>
 
-<!-- PROFILE METRICS -->
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Harsh007engineering&label=Profile%20Views&color=0ea5e9&style=flat-square" alt="Profile Views" />
-  <img src="https://img.shields.io/github/followers/Harsh007engineering?label=Followers&style=flat-square&color=0ea5e9" alt="Followers" />
-</p>
-
 </div>
 
 ---
@@ -123,47 +117,6 @@ I'm a **Computer Science Engineering undergrad at VIT-AP (CGPA: 8.35/10)** passi
       </a>
       &nbsp;
       <a href="https://linux-learn-xi.vercel.app/">
-        <img src="https://img.shields.io/badge/🌐%20Live%20Demo-0EA5E9?style=for-the-badge" alt="Live Demo" />
-      </a>
-    </td>
-  </tr>
-  <!-- ROW 3 -->
-  <tr>
-    <!-- PROJECT 5: MARKET-INTEL -->
-    <td width="50%" valign="top">
-      <h3>📈 Market-Intel</h3>
-      <p><strong>Real-Time Financial News Intelligence Engine</strong></p>
-      <p>Automated financial news aggregator powered by Node.js, Express, MongoDB Atlas, and React (Vite). Implements multi-source RSS ingestion, TF-IDF deduplication, and Naive Bayes machine learning classification.</p>
-      <p>
-        <img src="https://img.shields.io/badge/React_Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-        <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node" />
-        <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" alt="MongoDB" />
-        <img src="https://img.shields.io/badge/Machine_Learning-FF6F00?style=flat-square" alt="ML" />
-      </p>
-      <a href="https://github.com/Harsh007engineering/Market-Intel">
-        <img src="https://img.shields.io/badge/📁%20View%20Repo-1e293b?style=for-the-badge" alt="View Repo" />
-      </a>
-      &nbsp;
-      <a href="https://market-intel-news-aggregator-007-one.vercel.app/">
-        <img src="https://img.shields.io/badge/🌐%20Live%20Demo-0EA5E9?style=for-the-badge" alt="Live Demo" />
-      </a>
-    </td>
-    <!-- PROJECT 6: SIH-PRAGYAN-2026 -->
-    <td width="50%" valign="top">
-      <h3>🇮🇳 Pragyan (SIH 2026)</h3>
-      <p><strong>National Digital Learning & Assessment Portal</strong></p>
-      <p>Open digital education portal aligned with NCERT & NEP 2020 built for Smart India Hackathon. Features multilingual accessibility (English, Hindi, Telugu), low-bandwidth Data Saver mode, and faculty-verified content pipelines.</p>
-      <p>
-        <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-        <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js" />
-        <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind" />
-        <img src="https://img.shields.io/badge/SIH_2026-FF9933?style=flat-square" alt="SIH" />
-      </p>
-      <a href="https://github.com/Harsh007engineering/SIH-PRAGYAN-2026">
-        <img src="https://img.shields.io/badge/📁%20View%20Repo-1e293b?style=for-the-badge" alt="View Repo" />
-      </a>
-      &nbsp;
-      <a href="https://pragyan-sih-2026.vercel.app/">
         <img src="https://img.shields.io/badge/🌐%20Live%20Demo-0EA5E9?style=for-the-badge" alt="Live Demo" />
       </a>
     </td>
