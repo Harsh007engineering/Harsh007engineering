@@ -106,7 +106,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Harsh007engineering/Harsh007engineering/output/github-snake-dark.svg?v=20260919">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Harsh007engineering/Harsh007engineering/output/github-snake.svg?v=20260919">
-  <img alt="github-snake" src="https://raw.githubusercontent.com/Harsh007engineering/Harsh007engineering/output/github-snake-dark.svg?v=20260919">
+  <img alt="github-snake" width="600" src="https://raw.githubusercontent.com/Harsh007engineering/Harsh007engineering/output/github-snake-dark.svg?v=20260919">
 </picture>
 
 <p><em>"Building scalable systems with clean architecture, high performance, and intentional design."</em></p>
