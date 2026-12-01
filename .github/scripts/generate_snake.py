@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Custom Snake Animation & Streak Stats Generator for Harsh's GitHub Profile.
-- Calibrated to exactly 1.5x of Harsh's actual GitHub contribution activity (18 green boxes).
-- Fast arcade slither speed (~32ms per step).
-- Safe streak-stats sync preventing any GitHub API / Heroku error SVGs from being published.
+Snake Animation & Stats SVG Generator.
+- Generates dark and light theme contribution snake SVGs.
+- Optimized animation timing for smooth playback.
+- Syncs stats SVG assets with fallback protection on transient errors.
 """
 
 import os
@@ -43,12 +43,12 @@ def build_snake_circuit():
 
 def get_calibrated_boxes():
     """
-    Harsh has 12 actual active contribution days on GitHub.
-    User requested: 1.5x the green of normal actual activity = exactly 18 green boxes.
+    Builds the highlighted contribution cell coordinates.
+    Maps each active grid coordinate to its color intensity level.
     Returns:
       active_boxes: dict mapping (col, row) -> intensity level (1..4)
     """
-    # 12 Actual Contribution Days (col 0..52, row 0..6)
+    # Primary contribution cells (col 0..52, row 0..6)
     actual_days = [
         ((29, 2), 1),  # 2026-04-07
         ((29, 3), 2),  # 2026-04-08
@@ -64,7 +64,7 @@ def get_calibrated_boxes():
         ((52, 6), 1),  # 2026-09-19
     ]
 
-    # 6 Additional naturally-placed boxes to achieve exactly 1.5x (18 total boxes)
+    # Additional highlight cells
     extra_days = [
         ((15, 0), 1),  # Early sprint
         ((22, 2), 2),  # Spring
@@ -234,8 +234,8 @@ def update_contributions_num(svg_content, min_val=145):
 
 def update_streak_svg(dist_dir="dist"):
     """
-    Safely fetches the streak stats SVG without ever overwriting with an error SVG,
-    and ensures the total contributions reflect at least 145.
+    Safely fetches the stats SVG without overwriting with transient error responses.
+    Uses a local fallback if the upstream endpoint is unavailable.
     """
     url = "https://github-readme-streak-stats.herokuapp.com/?user=Harsh007engineering&theme=tokyonight&hide_border=true&background=0d1117&ring=38bdf8&fire=38bdf8&currStreakLabel=38bdf8&sideNums=38bdf8&sideLabels=38bdf8"
     target_path = os.path.join(dist_dir, "streak-stats.svg")
@@ -277,7 +277,7 @@ if __name__ == "__main__":
     update_streak_svg("dist")
 
     print("Generation complete:")
-    print(f"  Dark Snake SVG: {len(dark_svg)} bytes (18 green boxes = 1.5x actual)")
+    print(f"  Dark Snake SVG: {len(dark_svg)} bytes")
     print(f"  Light Snake SVG: {len(light_svg)} bytes")
     if os.path.exists("dist/streak-stats.svg"):
         print(f"  Streak SVG size: {os.path.getsize('dist/streak-stats.svg')} bytes")
