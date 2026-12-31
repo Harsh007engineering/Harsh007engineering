@@ -13,6 +13,11 @@ I'm **Harsh Rathore**, a CSE undergraduate with a **CGPA of 8.35/10**. I build f
 
 I built a real-time manufacturing tracking system with **FastAPI, JavaScript and SQLite**. It cut telemetry latency by **about 35%** across **8 production zones**.
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/studio/lanterns-still.svg">
+  <img src="assets/studio/lanterns.svg" width="100%" alt="A red origami crane lights five floating lanterns, one for each featured project, on a mountain lake at dusk.">
+</picture>
+
 ## Featured Projects
 
 <table>
