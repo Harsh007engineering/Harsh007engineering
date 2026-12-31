@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="306" viewBox="0 0 1200 306" role="img" aria-labelledby="title desc">
+  <title id="title">Harsh Rathore — Full-stack developer</title>
+  <desc id="desc">A commuter train crosses a viaduct above a city at sunset.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="1200" height="306" rx="20"/></clipPath>
+    <radialGradient id="sky" cx="83%" cy="66%" r="75%" gradientTransform="matrix(1 0 0 1.76 0 -.5)">
+      <stop stop-color="#ffca79"/><stop offset=".15" stop-color="#fc8771"/>
+      <stop offset=".32" stop-color="#be5c86"/><stop offset=".52" stop-color="#694682"/>
+      <stop offset=".8" stop-color="#2b2e64"/><stop offset="1" stop-color="#111b3e"/>
+    </radialGradient>
+    <linearGradient id="night">
+      <stop stop-color="#0c1732"/><stop offset=".36" stop-color="#101b3b" stop-opacity=".96"/>
+      <stop offset=".64" stop-color="#17234b" stop-opacity=".4"/><stop offset=".83" stop-color="#182346" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#fffdd8"/><stop offset="1" stop-color="#ffcc80"/>
+    </linearGradient>
+    <linearGradient id="tail"><stop stop-color="#ffe4b5" stop-opacity="0"/><stop offset="1" stop-color="#fff1d4"/></linearGradient>
+    <pattern id="windows" width="22" height="21" patternUnits="userSpaceOnUse">
+      <path fill="#ffbc89" d="M2 3h4v3H2zM14 10h4v3h-4zM8 17h4v2H8z"/>
+      <path fill="#9188cb" d="M8 3h4v3H8zM14 3h4v3h-4zM2 17h4v2H2z"/>
+    </pattern>
+    <pattern id="cars" width="77" height="18" patternUnits="userSpaceOnUse" x="781" y="200">
+      <rect width="75" height="17" rx="3" fill="#18223e"/>
+      <path stroke="#f48e79" stroke-width="1.8" d="M3 1H72"/>
+      <path stroke="#ffc181" stroke-width="5" stroke-dasharray="6 2" d="M6 8H69"/>
+      <path stroke="#824a66" d="M1 14H74"/>
+    </pattern>
+    <pattern id="arches" width="84" height="105" x="697" y="224" patternUnits="userSpaceOnUse">
+      <path fill="#0e1933" d="M0 0H84V105H77V47A35 35 0 0 0 7 47V105H0Z"/>
+      <path stroke="#523659" stroke-width="2" fill="none" d="M6 105V46A36 36 0 0 1 78 46V105"/>
+      <path stroke="#2e2b4c" stroke-width="3" d="M0 3H84"/>
+    </pattern>
+    <path id="star" d="M0-7 1.5-1.4 7 0 1.5 1.4 0 7-1.5 1.4-7 0-1.5-1.4Z"/>
+    <path id="tree" d="M0 0-5 17-2 16-9 29-5 28-12 43-7 41-16 60-2 56-2 67H2V55L14 59 7 42 11 43 5 27 8 29 3 15 5 17Z"/>
+    <g id="grove">
+      <use href="#tree" transform="translate(0 28) scale(.7)"/><use href="#tree" x="15" y="12"/>
+      <use href="#tree" transform="translate(32 25) scale(.9)"/><use href="#tree" transform="translate(49 0) scale(1.25)"/>
+      <use href="#tree" x="70" y="18"/><use href="#tree" transform="translate(83 33) scale(.7)"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="url(#sky)" d="M0 0H1200V306H0Z"/>
+    <!-- Evening sky -->
+    <circle cx="983" cy="155" r="108" fill="#ffbc79" opacity=".13"/>
+    <circle cx="983" cy="155" r="86" fill="#ffc379" opacity=".24"/>
+    <circle cx="983" cy="155" r="68" fill="url(#sun)"/>
+    <g fill="#ffb082">
+      <path d="M772 139h70l17-6h35l15 6h53l-83 3h-97zm109 14h50l-10 2h-58z"/>
+      <path d="M998 122h63l14-5h64l25 8h-134zM1015 136h75l-7 2h-92z"/>
+      <path d="M710 112h56l15-4h56l12 4h34l-47 2H727z" opacity=".64"/>
+    </g>
+    <g fill="#ffcb9d" opacity=".58">
+      <path d="M1094 93h59l31-13h32v19h-66zM843 78h43l33-6h-36zM828 82h34l-4 1h-32z"/>
+    </g>
+    <!-- Distant ridges and the skyline -->
+    <path fill="#ae577b" d="M469 197 635 146 729 181 789 157 827 171 857 166 906 180 935 175 965 185 998 173 1020 177 1072 150 1091 155 1165 111 1200 123V306H469Z"/>
+    <path fill="#764674" d="M457 185 579 167 658 191 719 170 817 200 871 191 904 201 973 189 1004 199 1104 163 1136 164 1200 131V306H457Z"/>
+    <defs><path id="city" d="M495 280V206h25v-13h12v-7h9v7h7v23h13v-12h14v-50h8v-6h16v6h8v40h11v-12h16v-51h6v-8h21v8h6v53h12v-12h16v22h13v-48h13v-12h8v12h7v53h9v-23h21v11h10v-33h17v56h11v-13h15v-11h25v26h20v-13h25v24h147v-29h19v-9h16v-17h26v-28h21v31h11v-45h30v-10h9v10h16v38h21v89H495Z"/></defs>
+    <use href="#city" fill="#483863"/><use href="#city" fill="url(#windows)" opacity=".4"/>
+    <path stroke="#54355e" stroke-width="2" d="M647 127V92M656 127v-16M725 138v-25M1159 142V85"/>
+    <defs><path id="near" d="M0 285 219 244 385 260 450 224 477 235V210h23v12h21v-9h18v16h14v-43h33v19h29v-7h23v-28h16v16h27v24h15v-16h48v46h72v-12h17v-21h19v56h34v-14h23v12h11v-24h25v13h39v-17h19v12h18v-43h22v-18h11v-22h31v17h17v-49h34v15h18v-43h18v196H0Z"/></defs>
+    <use href="#near" fill="#29294c"/>
+    <use href="#near" fill="url(#windows)" opacity=".5"/>
+    <path d="M0 0H1200V306H0Z" fill="url(#night)"/>
+    <!-- The railway -->
+    <path fill="url(#arches)" d="M614 224h586v82H614Z"/>
+    <path fill="#101a32" d="M618 217h582v8H618Z"/>
+    <path stroke="#ed8b7d" stroke-width="1.5" d="M634 217h529"/>
+    <path fill="url(#cars)" d="M705 200h385l11 13v4H705Z"/>
+    <path fill="#14203c" d="M1081 200h10q5 0 13 12v5h-23z"/>
+    <path fill="#ffe5aa" d="M1089 203h6l5 6h-9z"/>
+    <path stroke="#ff9a78" stroke-width="2" d="M1081 201h11l5 3"/>
+    <circle fill="#fff6cb" cx="1103" cy="214" r="2"/>
+    <g stroke="#222342" fill="none">
+      <path stroke-width="3" d="M755 218v-49m155 49v-49m155 49v-49"/>
+      <path stroke-width="1.6" d="M749 176h27l-20 9m148-9h27l-20 9m148-9h27l-20 9"/>
+      <path d="M599 174q78 22 156 0 78 22 155 0 78 22 155 0 78 22 155 0M650 192h550"/>
+      <path stroke-width="2" d="m808 201 10-9h6l7 9m152 0 10-9h6l7 9"/>
+    </g>
+    <!-- Pine silhouettes -->
+    <g fill="#152446">
+      <use href="#grove" x="420" y="235"/><use href="#grove" x="500" y="222"/>
+      <use href="#grove" x="593" y="203"/><use href="#grove" x="672" y="230"/>
+      <path d="M265 306 440 263 605 232 754 268 911 306Z"/>
+    </g>
+    <g fill="#091529">
+      <path d="M0 242 67 249 177 274 290 282 395 274 506 250 585 236 669 223 717 234 833 290 900 298 1000 288 1117 231 1200 199V306H0Z"/>
+      <use href="#grove" x="-31" y="174"/><use href="#grove" x="52" y="216"/>
+      <use href="#grove" x="131" y="239"/><use href="#grove" x="232" y="259"/>
+      <use href="#grove" x="345" y="238"/><use href="#grove" x="436" y="228"/>
+      <use href="#grove" x="518" y="206"/><use href="#grove" x="606" y="161"/>
+      <use href="#grove" x="671" y="187"/><use href="#grove" x="741" y="235"/>
+      <use href="#grove" x="1047" y="227"/><use href="#grove" x="1119" y="150"/>
+      <use href="#tree" transform="translate(1190 95) scale(2.1)"/>
+    </g>
+    <!-- Starlight -->
+    <g fill="#ffede3">
+      <use href="#star" x="571" y="63"/><use href="#star" x="777" y="32"/>
+      <use href="#star" x="1103" y="63"/><use href="#star" x="328" y="41"/>
+      <path stroke="#bfdfff" stroke-linecap="round" stroke-width="3" d="M63 39h0m72 20h0m59-33h0m80 34h0m110-23h0m145 4h0m81 49h0m43-51h0m66-25h0m18 65h0m59 9h0m65-58h0m87 19h0m111-22h0m74 11h0m35 31h0M45 164h0m437 47h0m-81 19h0m-184 10h0m-58-27h0"/>
+      <path d="M0 0h154" stroke="url(#tail)" stroke-width="2" transform="translate(831 14) rotate(156)"/>
+      <circle cx="690" cy="77" r="2.7"/>
+      <circle cx="647" cy="92" r="2.4" fill="#ff957d"/>
+    </g>
+    <path fill="none" stroke="#4c3559" stroke-width="2.4" stroke-linecap="round" d="M868 99q7-1 11 4 2-6 10-8m-45-6q5 0 8 3 2-4 6-5m45-6q5 0 7 3 1-4 6-6"/>
+    <g font-family="Arial, Helvetica, sans-serif">
+      <text x="72" y="144" font-size="74" font-weight="700" letter-spacing="-3" fill="#fff7e9">Harsh Rathore</text>
+      <path d="m80 170 12 10-12 10m20 0h14" stroke="#ffac7e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+      <text x="132" y="193" fill="#b8eaff" font-size="37" font-family="Consolas, 'Courier New', monospace" font-weight="bold">Full-stack developer</text>
+    </g>
+  </g>
+</svg>
